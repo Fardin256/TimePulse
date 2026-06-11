@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="weather-overlay" id="weatherOverlay"></div>
+
+  <div class="app" id="app">
+
+    <div class="tab-bar">
+      <button class="tab active" data-tab="clock">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        Clock
+      </button>
+      <button class="tab" data-tab="stopwatch">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13"/><path d="M9 2h6M12 2v3"/></svg>
+        Stopwatch
+      </button>
+      <button class="tab" data-tab="timer">
+        <svg viewBox="0 0 24 24"><path d="M10 2h4M12 2v4M12 22a8 8 0 100-16 8 8 0 000 16z"/><polyline points="12 10 12 14 14 16"/></svg>
+        Timer
+      </button>
+      <button class="tab" data-tab="alarm">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0M22 6l-3-3M2 6l3-3"/></svg>
+        Alarm
+      </button>
+    </div>
+
+    <div class="tab-panel active" id="tab-clock">
+
+      <div class="color-time-bar" id="colorTimeBar">
+        <div class="ct-label" id="ctLabel">🌅 Golden Hour</div>
+        <div class="ct-progress-wrap">
+          <div class="ct-progress" id="ctProgress"></div>
+        </div>
+        <div class="ct-time-range" id="ctTimeRange"></div>
+      </div>
+
+      <div class="clock-face" id="clockFace">
+        <div class="clock-date" id="clockDate"></div>
+        <div class="clock-display">
+          <span class="clock-hm" id="clockHM">00:00</span>
+          <div class="clock-right">
+            <span class="clock-ampm" id="clockAMPM">AM</span>
+            <span class="clock-sec" id="clockSec">00</span>
+          </div>
+        </div>
+        <div class="clock-day" id="clockDay"></div>
+      </div>
+
+      <div class="weather-card" id="weatherCard">
+        <div class="weather-top">
+          <div class="weather-icon" id="weatherIcon">⛅</div>
+          <div class="weather-info">
+            <div class="weather-name" id="weatherName">Fetching weather…</div>
+            <div class="weather-temp" id="weatherTemp"></div>
+          </div>
+          <div class="weather-mood-badge" id="weatherMoodBadge"></div>
+        </div>
+        <div class="weather-desc" id="weatherDesc">Detecting your location…</div>
+        <div class="weather-details" id="weatherDetails"></div>
+        <div class="weather-effect-label" id="weatherEffectLabel"></div>
+      </div>
+
+      <div class="ct-legend" id="ctLegend"></div>
+
+    </div>
+
+    <div class="tab-panel" id="tab-stopwatch">
+      <div class="sw-display" id="swDisplay">00:00.00</div>
+      <div class="sw-laps" id="swLaps"></div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn secondary" id="swLapBtn" disabled>Lap</button>
+        <button class="ctrl-btn primary" id="swStartBtn">Start</button>
+        <button class="ctrl-btn secondary" id="swResetBtn" disabled>Reset</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-timer">
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="95"/>
+          <circle class="ring-fill"  cx="110" cy="110" r="95" id="timerRingFill"/>
+        </svg>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+      </div>
+      <div class="timer-set" id="timerSet">
+        <div class="timer-input-row">
+          <div class="timer-input-group">
+            <button class="t-arrow" data-field="th">▲</button>
+            <input class="t-input" id="th" type="text" value="00" maxlength="2" placeholder="HH"/>
+            <button class="t-arrow" data-field="th" data-dir="down">▼</button>
+            <div class="t-label">HH</div>
+          </div>
+          <div class="t-colon">:</div>
+          <div class="timer-input-group">
+            <button class="t-arrow" data-field="tm">▲</button>
+            <input class="t-input" id="tm" type="text" value="00" maxlength="2" placeholder="MM"/>
+            <button class="t-arrow" data-field="tm" data-dir="down">▼</button>
+            <div class="t-label">MM</div>
+          </div>
+          <div class="t-colon">:</div>
+          <div class="timer-input-group">
+            <button class="t-arrow" data-field="ts">▲</button>
+            <input class="t-input" id="ts" type="text" value="00" maxlength="2" placeholder="SS"/>
+            <button class="t-arrow" data-field="ts" data-dir="down">▼</button>
+            <div class="t-label">SS</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn secondary" id="timerResetBtn" disabled>Reset</button>
+        <button class="ctrl-btn primary"   id="timerStartBtn">Start</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-alarm">
+      <div class="alarm-add">
+        <input type="time" class="alarm-time-input" id="alarmTimeInput"/>
+        <input type="text" class="alarm-label-input" id="alarmLabelInput" placeholder="Label (optional)"/>
+        <div class="alarm-days" id="alarmDays">
+          <button class="day-btn" data-day="0">Su</button>
+          <button class="day-btn" data-day="1">Mo</button>
+          <button class="day-btn" data-day="2">Tu</button>
+          <button class="day-btn" data-day="3">We</button>
+          <button class="day-btn" data-day="4">Th</button>
+          <button class="day-btn" data-day="5">Fr</button>
+          <button class="day-btn" data-day="6">Sa</button>
+        </div>
+        <button class="ctrl-btn primary full" id="addAlarmBtn">+ Add Alarm</button>
+      </div>
+      <div class="alarm-list" id="alarmList"></div>
+    </div>
+
+  </div>
+
+  <div class="alarm-ring-overlay" id="alarmRingOverlay">
+    <div class="alarm-ring-content">
+      <div class="alarm-ring-icon">🔔</div>
+      <div class="alarm-ring-time" id="alarmRingTime"></div>
+      <div class="alarm-ring-label" id="alarmRingLabel"></div>
+      <button class="ctrl-btn primary" id="dismissAlarmBtn">Dismiss</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
